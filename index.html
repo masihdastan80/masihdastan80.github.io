@@ -4,145 +4,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MASIH HOST | PS4</title>
+<title>MASIH HOST</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     min-height: 100vh;
-    background: #080808;
-    color: white;
-    font-family: Tahoma, Arial, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    font-family: Tahoma, Arial;
+    color: white;
+    background:
+      linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.8)),
+      url("ps4-background.png") center/cover fixed no-repeat;
+    background-color: #080808;
 }
 
-.container {
+.panel {
     width: 100%;
     max-width: 450px;
-    background: #151515;
-    border: 1px solid #ed1717;
-    border-radius: 18px;
     padding: 30px 22px;
     text-align: center;
-    box-shadow: 0 0 25px #ff000033;
+    background: rgba(10,10,10,.88);
+    border: 1px solid red;
+    border-radius: 18px;
+    box-shadow: 0 0 30px #ff000055;
 }
 
 h1 {
     color: #ff2020;
-    font-size: 34px;
-    margin: 5px 0 10px;
+    font-size: 38px;
     direction: ltr;
 }
 
-.subtitle {
-    color: #aaa;
-    margin-bottom: 30px;
-    font-size: 14px;
-}
-
-h2 {
-    font-size: 19px;
-    margin-bottom: 15px;
+select, button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 9px;
+    font-size: 16px;
 }
 
 select {
-    width: 100%;
-    padding: 15px;
-    background: #080808;
     color: white;
-    border: 1px solid #e51b1b;
-    border-radius: 9px;
-    font-size: 17px;
-    text-align: center;
-    margin-bottom: 18px;
+    background: #111;
+    border: 1px solid red;
 }
 
 button {
-    width: 100%;
-    padding: 15px;
-    background: #e51b1b;
-    border: none;
-    border-radius: 9px;
+    background: #e71919;
     color: white;
-    font-size: 17px;
-    font-weight: bold;
+    border: none;
     cursor: pointer;
 }
 
-button:hover {
-    background: #ff3030;
-}
-
 #result {
-    margin-top: 20px;
-    padding: 13px;
-    border-radius: 8px;
-    background: #222;
-    color: #ff5555;
     display: none;
+    margin-top: 18px;
     line-height: 2;
+    color: #ff7777;
 }
 
-.footer {
-    color: #777;
+.note {
+    color: #aaa;
     font-size: 12px;
-    margin-top: 28px;
+    line-height: 2;
+    margin-top: 20px;
 }
 </style>
 </head>
 
 <body>
+<div class="panel">
 
-<div class="container">
+<h1>MASIH HOST</h1>
+<p>PLAYSTATION 4 HOST</p>
 
-    <h1>MASIH HOST</h1>
+<h3>انتخاب فریمور PS4</h3>
 
-    <p class="subtitle">
-        PLAYSTATION 4 JAILBREAK HOST
-    </p>
+<select id="firmware">
+<option>9.00</option>
+<option>11.00</option>
+<option>12.02</option>
+<option>12.52</option>
+<option>13.02</option>
+<option>13.52</option>
+<option>14.00</option>
+</select>
 
-    <h2>انتخاب نسخه فریمور PS4</h2>
+<button onclick="checkFirmware()">بررسی نسخه</button>
 
-    <select id="firmware">
-        <option value="9.00">Firmware 9.00</option>
-        <option value="11.00">Firmware 11.00</option>
-        <option value="12.02">Firmware 12.02</option>
-        <option value="12.52">Firmware 12.52</option>
-        <option value="13.02">Firmware 13.02</option>
-        <option value="13.52">Firmware 13.52</option>
-        <option value="14.00">Firmware 14.00</option>
-    </select>
+<div id="result"></div>
 
-    <button onclick="checkFirmware()">
-        بررسی نسخه
-    </button>
+<p class="note">
+این صفحه فعلاً برای انتخاب فریمور است.
+سازگاری جیلبریک هر نسخه باید جداگانه تأیید شود.
+</p>
 
-    <div id="result"></div>
-
-    <div class="footer">
-        MASIH HOST © 2026
-        <br>
-        PS4 CUSTOM HOST
-    </div>
+<h5>MASIH HOST © 2026</h5>
 
 </div>
 
 <script>
 function checkFirmware() {
-    const version = document.getElementById("firmware").value;
-    const result = document.getElementById("result");
-
+    let version = document.getElementById("firmware").value;
+    let result = document.getElementById("result");
     result.style.display = "block";
-    result.innerHTML =
-        "نسخه انتخاب شده: " + version +
-        "<br>این نسخه انتخاب شد. وضعیت سازگاری و اکسپلویت باید جداگانه بررسی شود.";
+    result.innerText = "نسخه انتخاب شده: " + version;
 }
 </script>
 
