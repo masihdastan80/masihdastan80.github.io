@@ -3,82 +3,148 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MASIH HOST</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASIH HOST | PS4</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial;text-align:center}
-header{padding:35px 10px;background:linear-gradient(135deg,#400000,#090909);border-bottom:2px solid red}
-h1{font-size:36px;color:#ff2424;margin:5px}
-main{max-width:550px;margin:auto;padding:20px}
-.card{background:#171717;border:1px solid #4b1717;border-radius:15px;padding:20px;margin:18px 0}
-select,button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:9px;font-size:16px}
-select{background:#252525;color:white}
-button{background:#d00000;color:white}
-button:active{background:#800000}
-#result{color:#ff5555;margin-top:18px}
-footer{color:#777;padding:25px}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #080808;
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    background: #151515;
+    border: 1px solid #ed1717;
+    border-radius: 18px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 0 25px #ff000033;
+}
+
+h1 {
+    color: #ff2020;
+    font-size: 34px;
+    margin: 5px 0 10px;
+    direction: ltr;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+select {
+    width: 100%;
+    padding: 15px;
+    background: #080808;
+    color: white;
+    border: 1px solid #e51b1b;
+    border-radius: 9px;
+    font-size: 17px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #e51b1b;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff3030;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 8px;
+    background: #222;
+    color: #ff5555;
+    display: none;
+    line-height: 2;
+}
+
+.footer {
+    color: #777;
+    font-size: 12px;
+    margin-top: 28px;
+}
 </style>
 </head>
-<body>
-<header>
-<h1>MASIH HOST</h1>
-<p>PS4 JAILBREAK HOST</p>
-</header>
-<main>
-<div class="card">
-<h2>انتخاب نسخه PS4</h2>
-<select id="firmware">
-<option value="">نسخه دستگاهت را انتخاب کن</option>
 
-<select id="firmware">
-<option value="">نسخه دستگاهت را انتخاب کن</option>
-<option>5.05</option>
-<option>6.72</option>
-<option>7.02</option>
-<option>7.50</option>
-<option>7.51</option>
-<option>7.55</option>
-<option>8.00</option>
-<option>8.01</option>
-<option>8.03</option>
-<option>8.50</option>
-<option>8.52</option>
-<option>9.00</option>
-<option>9.03</option>
-<option>9.04</option>
-<option>9.50</option>
-<option>9.51</option>
-<option>9.60</option>
-<option>10.00</option>
-<option>10.01</option>
-<option>10.50</option>
-<option>10.70</option>
-<option>10.71</option>
-<option>11.00</option>
-<option>12.00</option>
-<option>12.02</option>
-<option>12.50</option>
-<option>12.52</option>
-<option>13.00</option>
-<option>13.02</option>
-<option>14.00</option>
-</select>
-<button onclick="checkVersion()">بررسی نسخه</button>
-<div id="result"></div>
+<body>
+
+<div class="container">
+
+    <h1>MASIH HOST</h1>
+
+    <p class="subtitle">
+        PLAYSTATION 4 JAILBREAK HOST
+    </p>
+
+    <h2>انتخاب نسخه فریمور PS4</h2>
+
+    <select id="firmware">
+        <option value="9.00">Firmware 9.00</option>
+        <option value="11.00">Firmware 11.00</option>
+        <option value="12.02">Firmware 12.02</option>
+        <option value="12.52">Firmware 12.52</option>
+        <option value="13.02">Firmware 13.02</option>
+        <option value="13.52">Firmware 13.52</option>
+        <option value="14.00">Firmware 14.00</option>
+    </select>
+
+    <button onclick="checkFirmware()">
+        بررسی نسخه
+    </button>
+
+    <div id="result"></div>
+
+    <div class="footer">
+        MASIH HOST © 2026
+        <br>
+        PS4 CUSTOM HOST
+    </div>
+
 </div>
-<div class="card">
-<h2>PAYLOAD MENU</h2>
-<p>Payloadها پس از بررسی سازگاری اضافه می‌شوند.</p>
-</div>
-</main>
-<footer>© 2026 MASIH HOST</footer>
+
 <script>
-function checkVersion(){
-const v=document.getElementById('firmware').value;
-document.getElementById('result').textContent=
-v ? 'نسخه انتخابی: '+v+' — وضعیت سازگاری نیازمند بررسی است.' : 'لطفاً نسخه را انتخاب کن.';
+function checkFirmware() {
+    const version = document.getElementById("firmware").value;
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+    result.innerHTML =
+        "نسخه انتخاب شده: " + version +
+        "<br>این نسخه انتخاب شد. وضعیت سازگاری و اکسپلویت باید جداگانه بررسی شود.";
 }
 </script>
+
 </body>
 </html>
