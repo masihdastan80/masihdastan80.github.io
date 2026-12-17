@@ -1,135 +1,65 @@
+
 <!DOCTYPE html>
-
 <html lang="fa" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MASIH HOST</title>
-
 <style>
-
 *{box-sizing:border-box}
-
-body{
-
-margin:0;
-
-background:#090909;
-
-color:white;
-
-font-family:Arial,sans-serif;
-
-text-align:center;
-
-}
-
-header{
-
-padding:40px 15px;
-
-background:linear-gradient(135deg,#200000,#090909);
-
-border-bottom:2px solid #ff2020;
-
-}
-
-h1{
-
-color:#ff2929;
-
-font-size:38px;
-
-margin:10px;
-
-}
-
-p{color:#aaa}
-
-main{padding:20px;max-width:600px;margin:auto}
-
-.card{
-
-background:#171717;
-
-border:1px solid #3b2020;
-
-border-radius:14px;
-
-padding:20px;
-
-margin:15px 0;
-
-}
-
-h2{color:#ff3333}
-
-button{
-
-background:#c90000;
-
-color:white;
-
-border:0;
-
-padding:13px 22px;
-
-border-radius:8px;
-
-font-size:16px;
-
-}
-
+body{margin:0;background:#080808;color:white;font-family:Arial;text-align:center}
+header{padding:35px 10px;background:linear-gradient(135deg,#400000,#090909);border-bottom:2px solid red}
+h1{font-size:36px;color:#ff2424;margin:5px}
+main{max-width:550px;margin:auto;padding:20px}
+.card{background:#171717;border:1px solid #4b1717;border-radius:15px;padding:20px;margin:18px 0}
+select,button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:9px;font-size:16px}
+select{background:#252525;color:white}
+button{background:#d00000;color:white}
+button:active{background:#800000}
+#result{color:#ff5555;margin-top:18px}
 footer{color:#777;padding:25px}
-
 </style>
-
 </head>
-
 <body>
-
 <header>
-
 <h1>MASIH HOST</h1>
-
 <p>PS4 JAILBREAK HOST</p>
-
 </header>
-
 <main>
-
 <div class="card">
-
-<h2>WELCOME</h2>
-
-<p>به هاست اختصاصی مسیح خوش آمدید.</p>
-
+<h2>انتخاب نسخه PS4</h2>
+<select id="firmware">
+<option value="">نسخه دستگاهت را انتخاب کن</option>
+<option>5.05</option>
+<option>6.72</option>
+<option>7.02</option>
+<option>7.55</option>
+<option>9.00</option>
+<option>9.03</option>
+<option>9.50</option>
+<option>9.60</option>
+<option>10.00</option>
+<option>10.01</option>
+<option>10.50</option>
+<option>10.70</option>
+<option>10.71</option>
+<option>11.00</option>
+</select>
+<button onclick="checkVersion()">بررسی نسخه</button>
+<div id="result"></div>
 </div>
-
 <div class="card">
-
-<h2>FIRMWARE SUPPORT</h2>
-
-<p>فهرست نسخه‌های پشتیبانی‌شده به‌زودی اضافه می‌شود.</p>
-
-</div>
-
-<div class="card">
-
 <h2>PAYLOAD MENU</h2>
-
-<p>Payloadهای سازگار پس از بررسی اضافه خواهند شد.</p>
-
+<p>Payloadها پس از بررسی سازگاری اضافه می‌شوند.</p>
 </div>
-
 </main>
-
 <footer>© 2026 MASIH HOST</footer>
-
+<script>
+function checkVersion(){
+const v=document.getElementById('firmware').value;
+document.getElementById('result').textContent=
+v ? 'نسخه انتخابی: '+v+' — وضعیت سازگاری نیازمند بررسی است.' : 'لطفاً نسخه را انتخاب کن.';
+}
+</script>
 </body>
-
 </html>
